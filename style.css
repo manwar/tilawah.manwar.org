@@ -1,0 +1,60 @@
+:root {
+  --bg: #050d1a; --surface: #0a1628; --card: #0e1e38; --border: #152742;
+  --accent: #38bdf8; --gold: #f0c060; --text: #eef4ff; --soft: #9bb0ce;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+header { border-bottom: 1px solid var(--border); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 16px; padding-bottom: 16px; }
+.brand { color: var(--text); font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+.brand span { color: var(--gold); margin-left: 8px; font-weight: 500; }
+nav a { color: var(--soft); text-decoration: none; margin-left: 20px; font-size: .95rem; }
+nav a:first-child { margin-left: 0; }
+nav a:hover, nav a:focus-visible { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 18px; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.eyebrow { color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 14px; }
+.lead { color: var(--soft); font-size: 1.15rem; max-width: 34em; margin: 0 0 28px; }
+.badge { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 10px 22px; font-weight: 700; }
+.note { color: var(--soft); font-size: .92rem; margin-top: 14px; }
+.phone { width: 100%; max-width: 300px; margin: 0 auto; border: 8px solid #1b2a45; border-radius: 48px; overflow: hidden; background: var(--bg); box-shadow: 0 30px 80px rgba(56, 189, 248, .14); }
+
+section.block { padding-top: 56px; padding-bottom: 56px; border-top: 1px solid var(--border); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+.card p { margin: 0; color: var(--soft); font-size: .96rem; }
+.split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: center; }
+ol.steps { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: step; }
+ol.steps li { counter-increment: step; position: relative; padding: 0 0 20px 56px; color: var(--soft); }
+ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 12px; background: rgba(56, 189, 248, .14); color: var(--accent); font-weight: 800; display: grid; place-items: center; }
+ol.steps strong { display: block; color: var(--text); }
+.surahs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; padding: 0; margin: 26px 0 0; list-style: none; }
+.surahs li { display: flex; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 15px; }
+.surahs [lang="ar"] { color: var(--gold); }
+
+.prose { max-width: 760px; padding-top: 48px; padding-bottom: 48px; }
+.prose .card { margin-top: 14px; }
+.prose h2 { font-size: 1.1rem; color: var(--accent); }
+.prose .card ul { color: var(--soft); margin: 8px 0 0; padding-left: 20px; }
+.prose .card p + p { margin-top: 10px; }
+
+footer { border-top: 1px solid var(--border); color: var(--soft); font-size: .9rem; }
+footer .wrap { padding-top: 26px; padding-bottom: 34px; }
+
+@media (max-width: 760px) {
+  .hero, .split { grid-template-columns: 1fr; gap: 36px; }
+  .hero { padding-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.to-top { position: fixed; right: 18px; bottom: 18px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-size: 1.4rem; font-weight: 800; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); transition: opacity .2s, visibility .2s; }
+.to-top.hidden { opacity: 0; visibility: hidden; }
+footer .wrap { padding-bottom: 84px; }

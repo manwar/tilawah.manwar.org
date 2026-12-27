@@ -44,8 +44,9 @@ git push
 ## Keeping it up to date
 
 - **Surahs:** match the list in `index.html` to those shipped in the app.
-- **Screenshots:** replace the files in `images/`, keeping the same names. They
-  are 540 x 1132; for another size, update `width` and `height` in `index.html`.
+- **Screenshots:** replace the files in `images/`, keeping the same names. Phone
+  shots (`phone-*`) are 540 x 1212 and tablet shots (`tablet-*`) 1280 x 800; for
+  another size, update `width` and `height` in `index.html`.
 - **Privacy policy:** update `privacy.html` and its date whenever the app's
   handling of data changes.
 - **Release:** replace "Coming soon to Android" with the Google Play link.

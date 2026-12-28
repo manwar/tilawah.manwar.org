@@ -49,4 +49,5 @@ git push
   another size, update `width` and `height` in `index.html`.
 - **Privacy policy:** update `privacy.html` and its date whenever the app's
   handling of data changes.
-- **Release:** replace "Coming soon to Android" with the Google Play link.
+- **Release:** remove the "Join the test" section and point the top button at the
+  Google Play listing.

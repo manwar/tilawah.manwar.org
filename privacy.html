@@ -13,13 +13,24 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header id="top"><div class="wrap">
   <a class="brand" href="index.html">Tilawah<span lang="ar">تلاوة</span></a>
-  <nav><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="index.html#surahs">Surahs</a><a href="privacy.html">Privacy</a><a href="index.html#about">About me</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="cross" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav id="menu"><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="index.html#surahs">Surahs</a><a href="privacy.html">Privacy</a><a href="index.html#about">About me</a></nav>
 </div></header>
+<script>
+(function () {
+  var header = document.getElementById('top'), btn = header.querySelector('.menu-btn');
+  function set(open) { header.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  header.classList.add('js');
+  btn.addEventListener('click', function () { set(!header.classList.contains('open')); });
+  header.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('open')) { set(false); btn.focus(); } });
+})();
+</script>
 <main>
 <div class="wrap prose">
 <h1>Privacy Policy</h1>
